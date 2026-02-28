@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beginner Blueprint</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.container {
+    max-width: 600px;
+    padding: 40px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 5px;
+    border: none;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    background-color: #00c853;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #00a844;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>The Exact Beginner Blueprint To Earning Your First Digital Commission</h1>
+
+    <p>
+        If you’re starting from zero, this step-by-step breakdown shows how beginners begin promoting digital products without creating their own product or having experience.
+    </p>
+
+    <form id="leadForm">
+        <input type="email" id="email" placeholder="Enter your email address" required>
+        <button type="submit">Send Me The Blueprint</button>
+    </form>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCmwIzwmuZz5PpgIZHOzn4IV4Po2y-AqrY",
+    authDomain: "khad-ffa15.firebaseapp.com",
+    projectId: "khad-ffa15",
+    storageBucket: "khad-ffa15.firebasestorage.app",
+    messagingSenderId: "662326506377",
+    appId: "1:662326506377:web:3dd1fe3b450349889de758"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const form = document.getElementById("leadForm");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+
+    try {
+      await addDoc(collection(db, "leads"), {
+        email: email,
+        createdAt: new Date()
+      });
+
+      window.location.href = "thankyou.html";
+    } catch (error) {
+      console.error(error);
+      alert("Error saving email.");
+    }
+  });
+</script>
+
+</body>
+</html>
